@@ -63,8 +63,9 @@ export const useAdminStore = create((set, get) => ({
     set({ isLoadingStaff: true });
     try {
       const response = await api.get('/admin/users/');
-      // Filter only non-provider users for assignment
-      const staff = response.data.filter(u => u.user_type !== 'provider');
+      // Handle potential pagination and filter only non-provider users for assignment
+      const allUsers = Array.isArray(response.data) ? response.data : (response.data.results || []);
+      const staff = allUsers.filter(u => u.user_type && u.user_type.toLowerCase() !== 'provider');
       set({ staff, isLoadingStaff: false });
     } catch (error) {
       set({ error: error.message, isLoadingStaff: false });

@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useAdminStore } from '../../store/adminStore';
 import Button from '../../components/ui/Button';
+import api from '../../services/api';
 
 export default function AdminDashboard() {
   const { stats, fetchStats, isLoadingStats } = useAdminStore();
@@ -16,7 +17,13 @@ export default function AdminDashboard() {
           <h1 className="text-[20px] font-medium text-ink">Admin overview</h1>
           <p className="text-[13px] text-ink3 mt-1">Platform-wide application performance metrics.</p>
         </div>
-        <Button variant="outline" className="border-danger text-danger hover:bg-danger/5">
+        <Button 
+          variant="outline" 
+          className="border-danger text-danger hover:bg-danger/5"
+          onClick={() => {
+            api.downloadFile('/applications/export/csv/', 'dashboard_report.csv');
+          }}
+        >
            Generate report
         </Button>
       </div>

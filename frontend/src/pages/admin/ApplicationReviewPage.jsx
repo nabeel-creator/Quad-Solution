@@ -108,8 +108,7 @@ export default function ApplicationReviewPage() {
               variant="outline" 
               size="sm"
               onClick={() => {
-                const url = `${import.meta.env.VITE_API_URL}/admin/applications/${id}/export/pdf/`;
-                window.open(url, '_blank');
+                api.downloadFile(`/applications/${id}/export/pdf/`, `Board_Report_${app.tracking_id}.pdf`);
               }}
            >
               Download Board Report
@@ -146,7 +145,7 @@ export default function ApplicationReviewPage() {
            <section>
               <h3 className="text-[11px] font-bold text-ink3 uppercase tracking-widest mb-4">Verification Checklist</h3>
               <div className="flex flex-col gap-2">
-                 {app.documents.map(doc => (
+                 {app.documents?.map(doc => (
                     <div 
                       key={doc.id}
                       onClick={() => setSelectedDoc(doc)}
@@ -178,7 +177,7 @@ export default function ApplicationReviewPage() {
            <section className="mt-auto">
               <h3 className="text-[11px] font-bold text-ink3 uppercase tracking-widest mb-4">Status History</h3>
               <div className="flex flex-col gap-4 border-l-[0.5px] border-border2 ml-2 pl-6 pb-4">
-                 {app.status_history.map(item => (
+                 {app.status_history?.map(item => (
                     <div key={item.id} className="relative">
                        <div className="absolute -left-[27.5px] top-1 w-2.5 h-2.5 rounded-full bg-border2 ring-4 ring-surface-2"></div>
                        <div className="text-[12px] font-medium text-ink">{item.new_status}</div>
@@ -203,7 +202,7 @@ export default function ApplicationReviewPage() {
                </div>
                <div className="flex-1 overflow-hidden relative">
                   <iframe 
-                    src={selectedDoc.file} 
+                    src={selectedDoc.file?.replace(/^https?:\/\/[^\/]+/, '')} 
                     className="w-full h-full border-none bg-white font-sans text-ink"
                     title="Document Viewer"
                   />

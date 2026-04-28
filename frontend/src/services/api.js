@@ -75,4 +75,19 @@ api.interceptors.response.use(
   },
 );
 
+api.downloadFile = async (url, fileName) => {
+  try {
+    const response = await api.get(url, { responseType: 'blob' });
+    const blob = new Blob([response.data], { type: response.headers['content-type'] });
+    const link = document.createElement('a');
+    link.href = window.URL.createObjectURL(blob);
+    link.download = fileName;
+    link.click();
+    window.URL.revokeObjectURL(link.href);
+  } catch (error) {
+    console.error('Download failed:', error);
+    alert('Failed to download file. Please try again.');
+  }
+};
+
 export default api;

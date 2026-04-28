@@ -28,7 +28,9 @@ export default function LoginPage() {
       const res = await api.post('/auth/login', data);
       const { tokens, user } = res.data.data;
       login(tokens, user);
-      navigate(user.user_type === 'provider' || user.user_type === 'clinic_admin' ? '/dashboard' : '/admin');
+      // All admin roles (including clinic_admin) should go to /admin
+      const isAdminRole = ['system_admin', 'clinic_admin', 'credentialing_specialist', 'read_only_auditor'].includes(user.user_type);
+      navigate(isAdminRole ? '/admin' : '/dashboard');
     } catch (err) {
       const msg = err.response?.data?.errors?.non_field_errors?.[0]
         || err.response?.data?.errors?.detail

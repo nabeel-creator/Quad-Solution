@@ -19,7 +19,7 @@ class ApplicationViewSet(viewsets.ModelViewSet):
     ordering = ['-created_at']
 
     def get_serializer_class(self):
-        if self.action == 'retrieve' and self.request.user.is_admin_role():
+        if self.action in ['retrieve', 'review_status_update'] and self.request.user.is_admin_role():
             return ApplicationReviewSerializer
         return ApplicationSerializer
 

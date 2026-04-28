@@ -5,6 +5,7 @@ import StatusChip from '../../components/ui/StatusChip';
 import SpecTable from '../../components/ui/SpecTable';
 import Button from '../../components/ui/Button';
 import { Input, Select } from '../../components/ui/Forms';
+import api from '../../services/api';
 
 export default function ApplicationQueue() {
   const navigate = useNavigate();
@@ -123,8 +124,7 @@ export default function ApplicationQueue() {
             variant="outline" 
             size="sm"
             onClick={() => {
-              const url = `${import.meta.env.VITE_API_URL}/admin/applications/export/csv/`;
-              window.open(url, '_blank');
+              api.downloadFile('/applications/export/csv/', 'application_queue.csv');
             }}
           >
             Export to CSV
